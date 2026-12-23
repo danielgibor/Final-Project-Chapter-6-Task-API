@@ -25,7 +25,7 @@ const server = http.createServer((request, response) => {
         response.end(JSON.stringify(tasks));
         return;
     }
-    if (request.method === "GET" && request.url.startsWith("/api/tasks/")) {
+    if (request.method==="GET" && request.url.startsWith("/api/tasks/")) {
     const id = Number(request.url.split("/")[3]);
     const task = tasks.find((task) => task.id === id);
     if (task) {
@@ -34,6 +34,35 @@ const server = http.createServer((request, response) => {
       response.end(JSON.stringify(task));
       return;
     }
+  }
+  if (request.method==="POST" && request.url==="/api/tasks"){
+    let body = ""
+    request.on("data", (chunk) => {
+        body += chunk;
+    });
+    request.on("end", () => {
+        try{
+            const data = JSON.parse(body);
+            if (typeof data.title !== "string" || !(data.title.trim())){
+                response.statusCode = 400;
+                response.end("Title is required");
+                return;
+            }
+            const newTask = {
+                "id": tasks.length + 1,
+               "title": data.title,
+                "Completed": false
+            };
+            tasks.push(newTask);
+            response.statusCode = 201;
+            response.setHeader("Content-Type", "application/json");
+            response.end(JSON.stringify(newTask));
+        } catch {
+            response.statusCode = 400;
+            response.end("Invalid JSON");
+        }
+    });
+    return;
   }
     response.statusCode = 404;
     response.end("Not Found");
