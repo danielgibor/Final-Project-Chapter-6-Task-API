@@ -25,6 +25,16 @@ const server = http.createServer((request, response) => {
         response.end(JSON.stringify(tasks));
         return;
     }
+    if (request.method === "GET" && request.url.startsWith("/api/tasks/")) {
+    const id = Number(request.url.split("/")[3]);
+    const task = tasks.find((task) => task.id === id);
+    if (task) {
+      response.statusCode = 200;
+      response.setHeader("Content-Type", "application/json");
+      response.end(JSON.stringify(task));
+      return;
+    }
+  }
     response.statusCode = 404;
     response.end("Not Found");
 });
