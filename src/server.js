@@ -26,15 +26,15 @@ const server = http.createServer((request, response) => {
         return;
     }
     if (request.method==="GET" && request.url.startsWith("/api/tasks/")) {
-    const id = Number(request.url.split("/")[3]);
-    const task = tasks.find((task) => task.id === id);
-    if (task) {
-      response.statusCode = 200;
-      response.setHeader("Content-Type", "application/json");
-      response.end(JSON.stringify(task));
-      return;
+        const id = Number(request.url.split("/")[3]);
+        const task = tasks.find((task) => task.id === id);
+        if (task) {
+            response.statusCode = 200;
+            response.setHeader("Content-Type", "application/json");
+            response.end(JSON.stringify(task));
+            return;
+        }
     }
-  }
   if (request.method==="POST" && request.url==="/api/tasks"){
     let body = ""
     request.on("data", (chunk) => {
@@ -64,18 +64,6 @@ const server = http.createServer((request, response) => {
     });
     return;
   }
-    // Update a task
-    // Implement:
-    // PATCH /api/tasks/:id
-    // Allow the client to change at least:
-    // title
-    // completed
-    // Return:
-    // 200 0K
-    // when successful.
-    // Return:
-    // 404 Not Found
-    // if the task doesn't exist.
   if (request.method==="PATCH" && request.url.startsWith("/api/tasks/")){
     const id = Number(request.url.split("/")[3]);
     const task = tasks.find(task => task.id===id);
@@ -121,6 +109,19 @@ const server = http.createServer((request, response) => {
     });
     return;
   }
+    if (request.method === "DELETE" && request.url.startsWith("/api/tasks/")) {
+        const id = Number(request.url.split("/")[3]);
+        const index = tasks.findIndex(task => task.id === id);
+        if (index === -1) {
+            response.statusCode = 404;
+            response.end("Not Found");
+            return;
+        }
+        tasks.splice(index, 1);
+        response.statusCode = 204;
+        response.end();
+        return;
+    }
     response.statusCode = 404;
     response.end("Not Found");
 });
