@@ -64,6 +64,63 @@ const server = http.createServer((request, response) => {
     });
     return;
   }
+    // Update a task
+    // Implement:
+    // PATCH /api/tasks/:id
+    // Allow the client to change at least:
+    // title
+    // completed
+    // Return:
+    // 200 0K
+    // when successful.
+    // Return:
+    // 404 Not Found
+    // if the task doesn't exist.
+  if (request.method==="PATCH" && request.url.startsWith("/api/tasks/")){
+    const id = Number(request.url.split("/")[3]);
+    const task = tasks.find(task => task.id===id);
+    if (!task){
+        response.statusCode = 404;
+        response.end("Not Found");
+        return;
+    }
+    let body = "";
+    request.on("data", (chunk) => {
+        body += chunk;
+    });
+    request.on("end", () => {
+        try{
+            const data = JSON.parse(body);
+            if (data.title !== undefined){
+                if (typeof data.title !== "string" || !(data.title.trim())){
+                    response.statusCode = 400;
+                    response.end("Invalid title");
+                    return;
+                }
+            }
+            if (data.Completed !== undefined){
+                if (typeof data.Completed !== "boolean"){
+                    response.statusCode = 400;
+                    response.end("Invalid Completed");
+                    return;
+                }
+            }
+            if (data.title !== undefined){
+                task.title = data.title;
+            }
+            if (data.Completed !== undefined){
+                task.Completed = data.Completed;
+            }
+            response.statusCode = 200;
+            response.setHeader("Content-Type", "application/json");
+            response.end(JSON.stringify(task));
+        } catch {
+            response.statusCode = 400;
+            response.end("Invalid JSON");
+        }
+    });
+    return;
+  }
     response.statusCode = 404;
     response.end("Not Found");
 });
