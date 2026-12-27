@@ -27,5 +27,16 @@ Content-Length: 53
 
 ## PATCH
 
+curl.exe -i -X PATCH http://localhost:3000/api/tasks/2 -H "Content-Type: application/json" -d '{"title":"Learn TypeScript"}'
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sun, 27 Dec 2026 11:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 52
+
+{"id":2,"title":"Learn TypeScript","Completed":true}
+
 ## DELETE
 
