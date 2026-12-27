@@ -136,8 +136,28 @@ const server = http.createServer((request, response) => {
         response.end();
         return;
     }
+    if (request.method === "GET" && request.url==="/"){
+        response.statusCode = 200;
+        response.setHeader("Content-Type", "text/html; charset=utf-8");
+        response.end(`
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <title>Task API</title>
+            </head>
+            <body>
+              <h1>Hello, World!</h1>
+            </body>
+            </html>    
+            `);
+        return;
+    }
     response.statusCode = 404;
     response.end("Not Found");
 });
 
 server.listen(3000);
+
+
