@@ -3,11 +3,17 @@
 ## GET
 
 curl.exe -i http://localhost:3000/api/tasks
+
 HTTP/1.1 200 OK
+
 Content-Type: application/json
+
 Date: Thu, 24 Dec 2026 14:01:34 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 142
 
 [{"id":1,"title":"Learn HTTP","Completed":false},{"id":2,"title":"Learn HTML","Completed":true},{"id":3,"title":"Learn CSS","Completed":true}]
@@ -17,10 +23,15 @@ Content-Length: 142
 curl.exe -i -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d '{"title":"Learn TypeScript"}'
 
 HTTP/1.1 201 Created
+
 Content-Type: application/json
+
 Date: Sun, 27 Dec 2026 11:04:03 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 53
 
 {"id":4,"title":"Learn TypeScript","Completed":false}
@@ -30,10 +41,15 @@ Content-Length: 53
 curl.exe -i -X PATCH http://localhost:3000/api/tasks/2 -H "Content-Type: application/json" -d '{"title":"Learn TypeScript"}'
 
 HTTP/1.1 200 OK
+
 Content-Type: application/json
+
 Date: Sun, 27 Dec 2026 11:08:36 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 52
 
 {"id":2,"title":"Learn TypeScript","Completed":true}
@@ -43,6 +59,7 @@ Content-Length: 52
 curl.exe -i -X DELETE http://localhost:3000/api/tasks/2
 
 Connection: keep-alive
+
 Keep-Alive: timeout=5
 
 ## Unknown Task
@@ -50,9 +67,13 @@ Keep-Alive: timeout=5
 curl.exe -i -X DELETE http://localhost:3000/api/tasks/22
 
 HTTP/1.1 404 Not Found
+
 Date: Sun, 27 Dec 2026 11:20:42 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 9
 
 Not Found
@@ -62,9 +83,13 @@ Not Found
 curl.exe -i -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d '{"title":}'
 
 HTTP/1.1 400 Bad Request
+
 Date: Sun, 27 Dec 2026 11:22:57 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 12
 
 Invalid JSON
@@ -74,9 +99,13 @@ Invalid JSON
 curl.exe -i -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d '{"Completed":true}'
 
 HTTP/1.1 400 Bad Request
+
 Date: Sun, 27 Dec 2026 11:35:30 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 17
 
 Title is required
@@ -86,9 +115,13 @@ Title is required
 curl.exe -i -X POST http://localhost:3000/api/tasks -H 'Content-Type: application/json' -d '{"title":true}'
 
 HTTP/1.1 400 Bad Request
+
 Date: Sun, 27 Dec 2026 11:40:33 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 17
 
 Title is required
@@ -98,9 +131,13 @@ Title is required
 curl.exe -i http://localhost:3000/api/task
 
 HTTP/1.1 404 Not Found
+
 Date: Sun, 27 Dec 2026 11:45:27 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 9
 
 Not Found
@@ -110,9 +147,20 @@ Not Found
 curl.exe -i -X PUT http://localhost:3000/api/tasks -H 'Content-Type: application/json' -d '{"title":"Hahaha}'
 
 HTTP/1.1 404 Not Found
+
 Date: Sun, 27 Dec 2026 11:54:07 GMT
+
 Connection: keep-alive
+
 Keep-Alive: timeout=5
+
 Content-Length: 9
 
 Not Found
+
+
+## What is the difference between a path parameter and a query parameter?
+
+Example: /api/tasks/42 versus /api/tasks?completed=42
+
+Path parameters identify a specific resource directly in the URL path, while query parameters filter a collection of resources.
