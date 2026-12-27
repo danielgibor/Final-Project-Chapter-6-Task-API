@@ -83,6 +83,16 @@ Title is required
 
 ## Wrong Data Type
 
+curl.exe -i -X POST http://localhost:3000/api/tasks -H 'Content-Type: application/json' -d '{"title":true}'
+
+HTTP/1.1 400 Bad Request
+Date: Sun, 27 Dec 2026 11:40:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 17
+
+Title is required
+
 ## Unsupported Route
 
 ## Unsupported Method
