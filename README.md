@@ -71,6 +71,16 @@ Invalid JSON
 
 ## Missing Title
 
+curl.exe -i -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d '{"Completed":true}'
+
+HTTP/1.1 400 Bad Request
+Date: Sun, 27 Dec 2026 11:35:30 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 17
+
+Title is required
+
 ## Wrong Data Type
 
 ## Unsupported Route
