@@ -14,6 +14,17 @@ Content-Length: 142
 
 ## POST
 
+curl.exe -i -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d '{"title":"Learn TypeScript"}'
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+Date: Sun, 27 Dec 2026 11:04:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 53
+
+{"id":4,"title":"Learn TypeScript","Completed":false}
+
 ## PATCH
 
 ## DELETE
