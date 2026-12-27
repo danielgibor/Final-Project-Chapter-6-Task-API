@@ -40,3 +40,7 @@ Content-Length: 52
 
 ## DELETE
 
+curl.exe -i -X DELETE http://localhost:3000/api/tasks/2
+
+Connection: keep-alive
+Keep-Alive: timeout=5
