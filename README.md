@@ -44,3 +44,35 @@ curl.exe -i -X DELETE http://localhost:3000/api/tasks/2
 
 Connection: keep-alive
 Keep-Alive: timeout=5
+
+## Unknown Task
+
+curl.exe -i -X DELETE http://localhost:3000/api/tasks/22
+
+HTTP/1.1 404 Not Found
+Date: Sun, 27 Dec 2026 11:20:42 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 9
+
+Not Found
+
+## Invalid JSON
+
+curl.exe -i -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d '{"title":}'
+
+HTTP/1.1 400 Bad Request
+Date: Sun, 27 Dec 2026 11:22:57 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 12
+
+Invalid JSON
+
+## Missing Title
+
+## Wrong Data Type
+
+## Unsupported Route
+
+## Unsupported Method
