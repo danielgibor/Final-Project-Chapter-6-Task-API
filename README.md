@@ -95,4 +95,14 @@ Title is required
 
 ## Unsupported Route
 
+curl.exe -i http://localhost:3000/api/task
+
+HTTP/1.1 404 Not Found
+Date: Sun, 27 Dec 2026 11:45:27 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 9
+
+Not Found
+
 ## Unsupported Method
