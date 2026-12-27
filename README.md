@@ -164,3 +164,38 @@ Not Found
 Example: /api/tasks/42 versus /api/tasks?completed=42
 
 Path parameters identify a specific resource directly in the URL path, while query parameters filter a collection of resources.
+
+## Personal Learning
+
+### Option A - Express
+
+Research why developers use Express instead of Node.js's built-in HTTP module.
+
+1. What problem does the framework solve?
+
+Express removes the repetitive setup code required when building a server with Node.js's built-in http module.
+
+2. What does it abstract away?
+
+Express hides some of the complicated details of handling HTTP requests.
+
+
+3. What concepts from this chapter still exist underneath it?
+
+Even when using Express, the basic Node.js HTTP concepts still exist:
+
+HTTP requests and responses.
+
+HTTP methods such as GET, POST, PUT, and DELETE.
+
+URLs and routing.
+
+Status codes.
+
+Request and response objects.
+
+Servers listening on ports.
+
+4. What would become difficult if you tried to build a large application using only Node's basic HTTP API?
+
+Building a large application using only Node.js's HTTP module would require more manual work.
