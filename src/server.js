@@ -19,7 +19,21 @@ const tasks = [
 const http = require("http");
 
 const server = http.createServer((request, response) => {
-    if (request.method==="GET" && request.url==="/api/tasks"){
+    if (request.method==="GET" && (request.url.startsWith("/api/tasks") || request.url.startsWith("/api/tasks?"))){
+        const url = new URL(request.url, 'http://localhost:3000');
+        const completed = url.searchParams.get("completed");
+        if (completed!==null){
+            if (!["true", "false"].includes(completed)){
+                response.statusCode = 400;
+                response.end("Invalid Completed Value");
+                return;
+            }
+            const filteredTasks = tasks.filter(task => task.Completed === (completed==="true"));
+            response.statusCode = 200;
+            response.setHeader("Content-Type", "application/json");
+            response.end(JSON.stringify(filteredTasks));
+            return;
+        }
         response.statusCode = 200;
         response.setHeader("Content-Type", "application/json");
         response.end(JSON.stringify(tasks));
